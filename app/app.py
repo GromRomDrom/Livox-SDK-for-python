@@ -1,3 +1,4 @@
+#Импорт внутренних и сторонних библиотек питон
 import sys
 import numpy as np
 import socket
