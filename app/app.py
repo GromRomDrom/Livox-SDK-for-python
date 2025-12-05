@@ -4,6 +4,7 @@ import socket
 import asyncio
 import scipy.io
 import numba
+import os
 
 import open3d as o3d
 
@@ -321,6 +322,9 @@ class MainWindow(QMainWindow):
 
     def combo_coord_system_changer(self, coord_system):
         self.profile.combo_coord_system_change(coord_system)
+
+    def combo_mode_scan_changer(self, mode):
+        self.profile.combo_mode_scan_change(mode)
 
     def SetPathResultButt(self):
         self.PathResult = QFileDialog.getExistingDirectory(self,

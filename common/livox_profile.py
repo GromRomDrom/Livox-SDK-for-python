@@ -61,7 +61,7 @@ class Profile:
             return -1
 
     def IMU_data_change(self, param):
-        if param.lower() in ['off','on']
+        if param.lower() in ['off','on']:
             self.IMU_data = param.lower()
             return 0
         else:
