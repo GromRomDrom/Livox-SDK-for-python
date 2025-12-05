@@ -23,6 +23,11 @@ from PyQt5.QtWidgets import QComboBox
 from PyQt5.QtCore import QThread
 from PyQt5.QtCore import pyqtSignal
 
+#Добавление пути до самописных библиотек в переменную PATH
+cwd = os.getcwd()
+cwd = cwd.replace('app', 'common')
+sys.path.append(cwd)
+
 #Импорт самописных библиотек
 from LivoxAviaLib import LivoxAviaLib
 from tables import table
@@ -344,15 +349,11 @@ class MainWindow(QMainWindow):
             return
         #Создание потоков считывания и обработки данных
         self.data_save_thread = IOThread(self.profile, self.PathResult, self.livox)
-##        self.data_plot_thread = PlotThread()
         
         #Подключение сигналов потоков
         self.data_save_thread.progress.connect(self.progress)
-##        self.data_save_thread.data.connect(self.load_data)
-##        self.data_save_thread.progress.connect(self.data_plot_thread.break_thread)
         
         #Запуск потоков
-##        self.data_plot_thread.start()
         self.data_save_thread.start()
 
         
